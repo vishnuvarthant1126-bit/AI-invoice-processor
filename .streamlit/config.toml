@@ -1,0 +1,12 @@
+[server]
+# Streamlit's own hard cap (MB). The app enforces MAX_UPLOAD_MB (default 10) with a clearer
+# message; keep this equal to or slightly above it.
+maxUploadSize = 10
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Hide the developer "Deploy" menu for visitors of the hosted demo.
+toolbarMode = "minimal"

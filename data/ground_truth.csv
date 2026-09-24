@@ -1,0 +1,13 @@
+sample_id,filename,split,vendor,invoice_number,invoice_date,currency,subtotal,tax,total,verified_by,notes
+inv_001,inv_001.pdf,dev,Kaveri Office Supplies Pvt Ltd,KOS/2026/0412,2026-03-12,INR,2000.00,360.00,2360.00,claude-visual-check-2026-09-24; human sign-off pending,Clean digital PDF; mirrors the build-guide example (2000 + 360 = 2360).
+inv_002,inv_002.pdf,dev,Rheinwerk Messtechnik GmbH,RW-26-00873,2026-04-03,EUR,3255.00,618.45,3873.45,claude-visual-check-2026-09-24; human sign-off pending,"European number format (1.234,56)."
+inv_003,inv_003.pdf,holdout,Thornbury Print & Design Ltd,TPD-5531,2026-05-07,GBP,2040.00,408.00,2448.00,claude-visual-check-2026-09-24; human sign-off pending,"Two-page invoice: line items on page 1, totals on page 2."
+inv_004,inv_004.pdf,dev,Bluepeak Cloud Services LLC,BP-100245,2026-05-20,USD,2000.00,360.00,2860.00,claude-visual-check-2026-09-24; human sign-off pending,INTENTIONALLY INCONSISTENT: 2000 + 360 = 2360 but printed total is 2860.
+inv_005,inv_005.pdf,dev,Greenleaf Catering Co.,,2026-06-02,SGD,600.00,54.00,654.00,claude-visual-check-2026-09-24; human sign-off pending,Invoice number intentionally missing.
+inv_006,inv_006.pdf,dev,Outback Gear Supplies Pty Ltd,OGS-7781,2026-06-15,AUD,1500.00,108.00,1503.00,claude-visual-check-2026-09-24; human sign-off pending,Discount and shipping: subtotal + tax != total by design (unresolved-total case).
+inv_007,inv_007.png,dev,Lion City Electronics Pte Ltd,LCE-230981,2026-07-21,SGD,326.00,29.34,355.34,claude-visual-check-2026-09-24; human sign-off pending,Scanned PNG (slight skew + noise).
+inv_008,inv_008.jpg,holdout,Harbor Freight Logistics Inc,HFL-44120,2026-08-04,USD,1050.00,76.13,1126.13,claude-visual-check-2026-09-24; human sign-off pending,"Photo-like JPEG: rotated ~1.5 deg, blur, JPEG artefacts."
+inv_009,inv_009.pdf,dev,Southern Cross Printing Pty Ltd,SCP-2026-118,2026-07-30,AUD,755.00,75.50,830.50,claude-visual-check-2026-09-24; human sign-off pending,"Image-only (scanned) PDF: no embedded text, needs OCR fallback."
+inv_010,inv_010.pdf,holdout,Maple Ridge Consulting,MRC-0091,2026-08-18,,1650.00,0.00,1650.00,claude-visual-check-2026-09-24; human sign-off pending,"Zero-tax invoice; amounts shown only with a bare '$', so currency is NOT stated (null)."
+inv_011,inv_011.png,holdout,Sakura Office Furniture K.K. Ltd,SOF-88213,,USD,2630.00,210.40,2830.40,claude-visual-check-2026-09-24; human sign-off pending,"Scanned PNG; invoice date missing; INTENTIONALLY INCONSISTENT total (2630 + 210.40 = 2840.40, printed 2830.40)."
+inv_012,inv_012.pdf,holdout,@Home Supplies Ltd,=SUM(A1)-7,2026-09-01,CAD,399.00,51.87,450.87,claude-visual-check-2026-09-24; human sign-off pending,Vendor starts with '@' and invoice number with '=' to test CSV formula escaping.

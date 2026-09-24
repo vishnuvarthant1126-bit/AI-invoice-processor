@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Local runtime data (private invoices, database) - never commit
+data/uploads/
+data/*.db
+data/*.db-*
+data/exports/
+reports/eval_runs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Streamlit secrets
+.streamlit/secrets.toml

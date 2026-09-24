@@ -1,0 +1,13 @@
+# Versions pinned after a verified run on Python 3.11 (see README "Verified environment").
+streamlit==1.64.0
+pymupdf==1.28.2
+pillow==12.2.0
+pytesseract==0.3.13
+pydantic==2.13.3
+python-dotenv==1.2.2
+# LLM providers (install both; only the one selected by LLM_PROVIDER is used)
+anthropic==1.8.0
+openai==3.19.2
+# Development / tests / sample generation
+pytest==9.1.1
+reportlab==4.4.10

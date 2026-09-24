@@ -1,0 +1,39 @@
+"""Smoke tests of the Streamlit UI using Streamlit's headless AppTest runner."""
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+APP = str(Path(__file__).resolve().parent.parent / "app.py")
+
+
+@pytest.fixture
+def demo_env(monkeypatch, tmp_path):
+    monkeypatch.setenv("DEMO_MODE", "1")
+    monkeypatch.setenv("LLM_PROVIDER", "rules")
+    monkeypatch.setenv("DATA_DIR", str(tmp_path / "shared"))  # must NOT be used in demo mode
+    import tempfile
+
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path / "tmp"))
+    (tmp_path / "tmp").mkdir()
+    return tmp_path
+
+
+def test_every_page_renders_without_errors(demo_env):
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert not at.exception
+    for page in ["Review", "Records & export", "Evaluation", "Upload"]:
+        at.sidebar.radio[0].set_value(page).run()
+        assert not at.exception, page
+
+
+def test_demo_sample_is_processed_in_a_private_sandbox(demo_env):
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    sandbox = Path(at.session_state["sandbox"])
+    assert str(sandbox).startswith(str(demo_env / "tmp"))
+    process = next(b for b in at.button if b.label == "Process invoice")
+    process.click().run()
+    assert not at.exception
+    assert any("A person must review" in s.value for s in at.success)
+    assert (sandbox / "invoices.db").exists()
+    assert not (demo_env / "shared" / "invoices.db").exists()  # nothing written to the shared data dir

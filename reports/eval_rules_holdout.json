@@ -1,0 +1,349 @@
+{
+  "generated_at": "2026-09-24T04:45:35+00:00",
+  "provider": "rules",
+  "model": "regex-baseline-v1",
+  "prompt_version": "extraction-v1",
+  "split": "holdout",
+  "n_documents": 5,
+  "n_fields": 35,
+  "field_accuracy": {
+    "vendor": {
+      "correct": 4,
+      "n": 5
+    },
+    "invoice_number": {
+      "correct": 4,
+      "n": 5
+    },
+    "invoice_date": {
+      "correct": 5,
+      "n": 5
+    },
+    "currency": {
+      "correct": 5,
+      "n": 5
+    },
+    "subtotal": {
+      "correct": 5,
+      "n": 5
+    },
+    "tax": {
+      "correct": 4,
+      "n": 5
+    },
+    "total": {
+      "correct": 5,
+      "n": 5
+    }
+  },
+  "overall_field_accuracy": {
+    "correct": 32,
+    "n": 35
+  },
+  "document_all_fields_correct": {
+    "correct": 3,
+    "n": 5
+  },
+  "manual_review_required": {
+    "count": 5,
+    "n": 5,
+    "note": "every document requires review by policy"
+  },
+  "flagged_with_warnings": {
+    "count": 3,
+    "n": 5
+  },
+  "approval_blocked_until_corrected": {
+    "count": 3,
+    "n": 5
+  },
+  "extraction_failed": {
+    "count": 0,
+    "n": 5
+  },
+  "error_types": {
+    "missing_value": 3
+  },
+  "seconds_per_document": {
+    "mean": 0.931,
+    "median": 0.035,
+    "max": 2.653
+  },
+  "api_cost_usd": "not available (provider reported no token usage or prices not configured)",
+  "documents": [
+    {
+      "sample_id": "inv_003",
+      "filename": "inv_003.pdf",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.035,
+      "extraction_ms": 2,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [],
+      "fields": {
+        "vendor": {
+          "expected": "Thornbury Print & Design Ltd",
+          "got": "Thornbury Print & Design Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "TPD-5531",
+          "got": "TPD-5531",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-05-07",
+          "got": "2026-05-07",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "GBP",
+          "got": "GBP",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "2040.00",
+          "got": "2040.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "408.00",
+          "got": "408.00",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "2448.00",
+          "got": "2448.00",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_008",
+      "filename": "inv_008.jpg",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [
+        1
+      ],
+      "seconds": 2.653,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [],
+      "fields": {
+        "vendor": {
+          "expected": "Harbor Freight Logistics Inc",
+          "got": "Harbor Freight Logistics Inc",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "HFL-44120",
+          "got": "HFL-44120",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-08-04",
+          "got": "2026-08-04",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "USD",
+          "got": "USD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "1050.00",
+          "got": "1050.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "76.13",
+          "got": "76.13",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "1126.13",
+          "got": "1126.13",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_010",
+      "filename": "inv_010.pdf",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.021,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "error:missing_field(vendor)",
+        "error:missing_field(currency)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "Maple Ridge Consulting",
+          "got": null,
+          "result": "missing_value"
+        },
+        "invoice_number": {
+          "expected": "MRC-0091",
+          "got": "MRC-0091",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-08-18",
+          "got": "2026-08-18",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": null,
+          "got": null,
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "1650.00",
+          "got": "1650.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "0.00",
+          "got": "0.00",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "1650.00",
+          "got": "1650.00",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_011",
+      "filename": "inv_011.png",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [
+        1
+      ],
+      "seconds": 1.926,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "error:missing_field(invoice_date)",
+        "error:arithmetic_mismatch(total)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "Sakura Office Furniture K.K. Ltd",
+          "got": "Sakura Office Furniture K.K. Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "SOF-88213",
+          "got": "SOF-88213",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": null,
+          "got": null,
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "USD",
+          "got": "USD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "2630.00",
+          "got": "2630.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "210.40",
+          "got": "210.40",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "2830.40",
+          "got": "2830.40",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_012",
+      "filename": "inv_012.pdf",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.021,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "error:missing_field(invoice_number)",
+        "warning:missing_field(tax)",
+        "info:arithmetic_unchecked(total)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "@Home Supplies Ltd",
+          "got": "@Home Supplies Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "=SUM(A1)-7",
+          "got": null,
+          "result": "missing_value"
+        },
+        "invoice_date": {
+          "expected": "2026-09-01",
+          "got": "2026-09-01",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "CAD",
+          "got": "CAD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "399.00",
+          "got": "399.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "51.87",
+          "got": null,
+          "result": "missing_value"
+        },
+        "total": {
+          "expected": "450.87",
+          "got": "450.87",
+          "result": "correct"
+        }
+      }
+    }
+  ]
+}

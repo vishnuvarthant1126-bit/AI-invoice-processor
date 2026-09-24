@@ -1,0 +1,723 @@
+{
+  "generated_at": "2026-09-24T04:45:30+00:00",
+  "provider": "rules",
+  "model": "regex-baseline-v1",
+  "prompt_version": "extraction-v1",
+  "split": "all",
+  "n_documents": 12,
+  "n_fields": 84,
+  "field_accuracy": {
+    "vendor": {
+      "correct": 11,
+      "n": 12
+    },
+    "invoice_number": {
+      "correct": 11,
+      "n": 12
+    },
+    "invoice_date": {
+      "correct": 12,
+      "n": 12
+    },
+    "currency": {
+      "correct": 12,
+      "n": 12
+    },
+    "subtotal": {
+      "correct": 12,
+      "n": 12
+    },
+    "tax": {
+      "correct": 11,
+      "n": 12
+    },
+    "total": {
+      "correct": 12,
+      "n": 12
+    }
+  },
+  "overall_field_accuracy": {
+    "correct": 81,
+    "n": 84
+  },
+  "document_all_fields_correct": {
+    "correct": 10,
+    "n": 12
+  },
+  "manual_review_required": {
+    "count": 12,
+    "n": 12,
+    "note": "every document requires review by policy"
+  },
+  "flagged_with_warnings": {
+    "count": 6,
+    "n": 12
+  },
+  "approval_blocked_until_corrected": {
+    "count": 5,
+    "n": 12
+  },
+  "extraction_failed": {
+    "count": 0,
+    "n": 12
+  },
+  "error_types": {
+    "missing_value": 3
+  },
+  "seconds_per_document": {
+    "mean": 0.87,
+    "median": 0.023,
+    "max": 3.32
+  },
+  "api_cost_usd": "not available (provider reported no token usage or prices not configured)",
+  "documents": [
+    {
+      "sample_id": "inv_001",
+      "filename": "inv_001.pdf",
+      "split": "dev",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.027,
+      "extraction_ms": 2,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [],
+      "fields": {
+        "vendor": {
+          "expected": "Kaveri Office Supplies Pvt Ltd",
+          "got": "Kaveri Office Supplies Pvt Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "KOS/2026/0412",
+          "got": "KOS/2026/0412",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-03-12",
+          "got": "2026-03-12",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "got": "INR",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "2000.00",
+          "got": "2000.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "360.00",
+          "got": "360.00",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "2360.00",
+          "got": "2360.00",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_002",
+      "filename": "inv_002.pdf",
+      "split": "dev",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.016,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [],
+      "fields": {
+        "vendor": {
+          "expected": "Rheinwerk Messtechnik GmbH",
+          "got": "Rheinwerk Messtechnik GmbH",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "RW-26-00873",
+          "got": "RW-26-00873",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-04-03",
+          "got": "2026-04-03",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "EUR",
+          "got": "EUR",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "3255.00",
+          "got": "3255.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "618.45",
+          "got": "618.45",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "3873.45",
+          "got": "3873.45",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_003",
+      "filename": "inv_003.pdf",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.024,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [],
+      "fields": {
+        "vendor": {
+          "expected": "Thornbury Print & Design Ltd",
+          "got": "Thornbury Print & Design Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "TPD-5531",
+          "got": "TPD-5531",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-05-07",
+          "got": "2026-05-07",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "GBP",
+          "got": "GBP",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "2040.00",
+          "got": "2040.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "408.00",
+          "got": "408.00",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "2448.00",
+          "got": "2448.00",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_004",
+      "filename": "inv_004.pdf",
+      "split": "dev",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.018,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "error:arithmetic_mismatch(total)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "Bluepeak Cloud Services LLC",
+          "got": "Bluepeak Cloud Services LLC",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "BP-100245",
+          "got": "BP-100245",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-05-20",
+          "got": "2026-05-20",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "USD",
+          "got": "USD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "2000.00",
+          "got": "2000.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "360.00",
+          "got": "360.00",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "2860.00",
+          "got": "2860.00",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_005",
+      "filename": "inv_005.pdf",
+      "split": "dev",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.018,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "error:missing_field(invoice_number)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "Greenleaf Catering Co.",
+          "got": "Greenleaf Catering Co.",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": null,
+          "got": null,
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-06-02",
+          "got": "2026-06-02",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "SGD",
+          "got": "SGD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "600.00",
+          "got": "600.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "54.00",
+          "got": "54.00",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "654.00",
+          "got": "654.00",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_006",
+      "filename": "inv_006.pdf",
+      "split": "dev",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.017,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "warning:total_unresolved(total)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "Outback Gear Supplies Pty Ltd",
+          "got": "Outback Gear Supplies Pty Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "OGS-7781",
+          "got": "OGS-7781",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-06-15",
+          "got": "2026-06-15",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "AUD",
+          "got": "AUD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "1500.00",
+          "got": "1500.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "108.00",
+          "got": "108.00",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "1503.00",
+          "got": "1503.00",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_007",
+      "filename": "inv_007.png",
+      "split": "dev",
+      "status": "review_required",
+      "ocr_pages": [
+        1
+      ],
+      "seconds": 2.63,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [],
+      "fields": {
+        "vendor": {
+          "expected": "Lion City Electronics Pte Ltd",
+          "got": "Lion City Electronics Pte Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "LCE-230981",
+          "got": "LCE-230981",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-07-21",
+          "got": "2026-07-21",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "SGD",
+          "got": "SGD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "326.00",
+          "got": "326.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "29.34",
+          "got": "29.34",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "355.34",
+          "got": "355.34",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_008",
+      "filename": "inv_008.jpg",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [
+        1
+      ],
+      "seconds": 2.342,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [],
+      "fields": {
+        "vendor": {
+          "expected": "Harbor Freight Logistics Inc",
+          "got": "Harbor Freight Logistics Inc",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "HFL-44120",
+          "got": "HFL-44120",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-08-04",
+          "got": "2026-08-04",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "USD",
+          "got": "USD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "1050.00",
+          "got": "1050.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "76.13",
+          "got": "76.13",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "1126.13",
+          "got": "1126.13",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_009",
+      "filename": "inv_009.pdf",
+      "split": "dev",
+      "status": "review_required",
+      "ocr_pages": [
+        1
+      ],
+      "seconds": 3.32,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [],
+      "fields": {
+        "vendor": {
+          "expected": "Southern Cross Printing Pty Ltd",
+          "got": "Southern Cross Printing Pty Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "SCP-2026-118",
+          "got": "SCP-2026-118",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-07-30",
+          "got": "2026-07-30",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "AUD",
+          "got": "AUD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "755.00",
+          "got": "755.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "75.50",
+          "got": "75.50",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "830.50",
+          "got": "830.50",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_010",
+      "filename": "inv_010.pdf",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.018,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "error:missing_field(vendor)",
+        "error:missing_field(currency)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "Maple Ridge Consulting",
+          "got": null,
+          "result": "missing_value"
+        },
+        "invoice_number": {
+          "expected": "MRC-0091",
+          "got": "MRC-0091",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": "2026-08-18",
+          "got": "2026-08-18",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": null,
+          "got": null,
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "1650.00",
+          "got": "1650.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "0.00",
+          "got": "0.00",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "1650.00",
+          "got": "1650.00",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_011",
+      "filename": "inv_011.png",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [
+        1
+      ],
+      "seconds": 1.984,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "error:missing_field(invoice_date)",
+        "error:arithmetic_mismatch(total)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "Sakura Office Furniture K.K. Ltd",
+          "got": "Sakura Office Furniture K.K. Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "SOF-88213",
+          "got": "SOF-88213",
+          "result": "correct"
+        },
+        "invoice_date": {
+          "expected": null,
+          "got": null,
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "USD",
+          "got": "USD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "2630.00",
+          "got": "2630.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "210.40",
+          "got": "210.40",
+          "result": "correct"
+        },
+        "total": {
+          "expected": "2830.40",
+          "got": "2830.40",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "sample_id": "inv_012",
+      "filename": "inv_012.pdf",
+      "split": "holdout",
+      "status": "review_required",
+      "ocr_pages": [],
+      "seconds": 0.022,
+      "extraction_ms": 0,
+      "prompt_version": "extraction-v1",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "extraction_error": null,
+      "warnings": [
+        "error:missing_field(invoice_number)",
+        "warning:missing_field(tax)",
+        "info:arithmetic_unchecked(total)"
+      ],
+      "fields": {
+        "vendor": {
+          "expected": "@Home Supplies Ltd",
+          "got": "@Home Supplies Ltd",
+          "result": "correct"
+        },
+        "invoice_number": {
+          "expected": "=SUM(A1)-7",
+          "got": null,
+          "result": "missing_value"
+        },
+        "invoice_date": {
+          "expected": "2026-09-01",
+          "got": "2026-09-01",
+          "result": "correct"
+        },
+        "currency": {
+          "expected": "CAD",
+          "got": "CAD",
+          "result": "correct"
+        },
+        "subtotal": {
+          "expected": "399.00",
+          "got": "399.00",
+          "result": "correct"
+        },
+        "tax": {
+          "expected": "51.87",
+          "got": null,
+          "result": "missing_value"
+        },
+        "total": {
+          "expected": "450.87",
+          "got": "450.87",
+          "result": "correct"
+        }
+      }
+    }
+  ]
+}
