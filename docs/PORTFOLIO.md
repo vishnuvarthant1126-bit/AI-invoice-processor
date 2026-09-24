@@ -1,6 +1,6 @@
 # Portfolio kit: AI Invoice Processor
 
-Copy-ready text for your portfolio site, résumé and LinkedIn. Replace `LIVE_DEMO_URL` once the demo is deployed. Every claim below matches what's in the repo; keep it that way if you edit.
+Copy-ready text for your portfolio site, résumé and LinkedIn. Replace `https://vishnu-invoice-ai.streamlit.app` once the demo is deployed. Every claim below matches what's in the repo; keep it that way if you edit.
 
 ---
 
@@ -10,7 +10,7 @@ Copy-ready text for your portfolio site, résumé and LinkedIn. Replace `LIVE_DE
 
 `Python` `Streamlit` `Gemini / Claude` `LLM structured output` `Tesseract OCR` `PyMuPDF` `Pydantic` `SQLite` `pytest` `GitHub Actions`
 
-[Live demo](LIVE_DEMO_URL) · [Code](https://github.com/vishnuvarthant1126-bit/ai-invoice-processor)
+[Live demo](https://vishnu-invoice-ai.streamlit.app) · [Code](https://github.com/vishnuvarthant1126-bit/ai-invoice-processor)
 
 Thumbnail: `docs/demo.gif` (animated) or `docs/screenshots/04_review_scan_mismatch.png` (still).
 
@@ -74,7 +74,7 @@ Line-item extraction, a larger and more diverse real-world test set, multi-user 
 > • Structured output makes the model's answer parseable, not correct. You still need checks.
 > • An honest evaluation (with sample sizes!) is more convincing than a big accuracy number.
 >
-> Live demo: LIVE_DEMO_URL
+> Live demo: https://vishnu-invoice-ai.streamlit.app
 > Code: https://github.com/vishnuvarthant1126-bit/ai-invoice-processor
 >
 > #AI #LLM #Python #OCR #DocumentAI

@@ -1,13 +1,13 @@
 # AI Invoice Processor
 
 [![tests](https://github.com/vishnuvarthant1126-bit/ai-invoice-processor/actions/workflows/tests.yml/badge.svg)](https://github.com/vishnuvarthant1126-bit/ai-invoice-processor/actions/workflows/tests.yml)
-[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](LIVE_DEMO_URL)
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://vishnu-invoice-ai.streamlit.app)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 A Streamlit app that reads an invoice (PDF, PNG or JPEG), extracts seven header fields with an LLM, checks them with deterministic rules, and makes a person review, correct and approve every record before it can be exported to CSV.
 
-**[▶ Try the live demo](LIVE_DEMO_URL)**: pick a sample invoice, process it, fix a wrong total, approve, export.
+**[▶ Try the live demo](https://vishnu-invoice-ai.streamlit.app)**: pick a sample invoice, process it, fix a wrong total, approve, export.
 
 ![Demo: a scanned invoice is OCR'd, a wrong total is blocked, corrected and approved](docs/demo.gif)
 
@@ -120,7 +120,7 @@ Open http://localhost:8501. Try the files in `data/samples/` (and `data/samples/
 
 ## Demo
 
-- **Live:** [LIVE_DEMO_URL](LIVE_DEMO_URL) runs in *demo mode*. Each visitor gets a private, temporary sandbox and a one-click sample picker, and LLM calls are capped per session. Deploy your own copy with [DEPLOY.md](DEPLOY.md).
+- **Live:** [https://vishnu-invoice-ai.streamlit.app](https://vishnu-invoice-ai.streamlit.app) runs in *demo mode*. Each visitor gets a private, temporary sandbox and a one-click sample picker, and LLM calls are capped per session. Deploy your own copy with [DEPLOY.md](DEPLOY.md).
 - **Locally in demo mode:** `DEMO_MODE=1 streamlit run app.py`
 - **In the browser:** upload `inv_001.pdf` → approve. Upload `inv_008.jpg` (a photographed scan), change the total to `1162.13`, **Save correction** to see the arithmetic error block approval, then put it back to `1126.13` and approve. Reopen it, re-approve, and download the CSV. `inv_011.png` shows a missing date plus a printed total that doesn't add up, which you should reject.
 - **Headless:** `python scripts/demo.py` runs the same story against a temporary database and prints the CSV.
