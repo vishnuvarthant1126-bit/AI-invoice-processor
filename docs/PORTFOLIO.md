@@ -8,7 +8,7 @@ Copy-ready text for your portfolio site, résumé and LinkedIn. Replace `LIVE_DE
 
 **AI Invoice Processor**. Upload an invoice PDF or scan. The app OCRs it, extracts the key fields with an LLM, checks them with deterministic rules, and routes every record through human review before export.
 
-`Python` `Streamlit` `LLM structured output` `Tesseract OCR` `PyMuPDF` `Pydantic` `SQLite` `pytest` `GitHub Actions`
+`Python` `Streamlit` `Gemini / Claude` `LLM structured output` `Tesseract OCR` `PyMuPDF` `Pydantic` `SQLite` `pytest` `GitHub Actions`
 
 [Live demo](LIVE_DEMO_URL) · [Code](https://github.com/vishnuvarthant1126-bit/ai-invoice-processor)
 
@@ -27,7 +27,7 @@ Typing invoice data into spreadsheets or accounting tools is slow and error-pron
 A Streamlit app with a six-stage pipeline: **upload → read text → extract → validate → human review → export**.
 
 - **Reading text.** Digital PDFs use their embedded text layer (PyMuPDF). Any page with too little text is rendered at 300 dpi and OCR'd with Tesseract, with automatic rotation correction. Each page records how its text was obtained.
-- **Extraction.** The LLM sits behind a small adapter (Claude via forced tool use, OpenAI via strict JSON schema, or an offline regex baseline for free demos). It returns seven fields, each with a quoted evidence snippet and page number. The prompt is versioned in its own file. Timeouts, API errors, refusals and schema violations become a `failed` status, never data.
+- **Extraction.** The LLM sits behind a small adapter (Gemini or OpenAI via strict JSON schema, Claude via forced tool use, or an offline regex baseline). It returns seven fields, each with a quoted evidence snippet and page number. The prompt is versioned in its own file. Timeouts, API errors, refusals and schema violations become a `failed` status, never data.
 - **Validation.** Plain Python rules check for missing fields, unparseable or ambiguous dates, negative amounts, unsupported currencies, and subtotal + tax ≠ total (with a 0.02 rounding tolerance and a separate "unresolved" warning when discounts or shipping appear). They also flag duplicates of approved invoices, and evidence the model quoted that doesn't exist in the document.
 - **Human review.** The original document sits beside editable fields, evidence and warnings. Errors block approval, and warnings must be acknowledged. Approved records are locked; changing one means reopening it, which adds a revision. The original AI output is never overwritten.
 - **Export.** Only approved records go to CSV, with spreadsheet formula-injection escaping.
@@ -42,9 +42,9 @@ A Streamlit app with a six-stage pipeline: **upload → read text → extract �
 
 ### Results
 
-- 101 automated tests (validation rules, OCR fallback, malformed model output, approval persistence, CSV export, UI smoke tests), running in GitHub Actions.
+- 104 automated tests (validation rules, OCR fallback, malformed model output, approval persistence, CSV export, UI smoke tests), running in GitHub Actions.
 - Offline baseline extractor on 12 synthetic invoices: 96.4% field accuracy (81/84). On the 5 held-out invoices: 91.4% (32/35). Every miss was a *missing* value that the app flagged for review; nothing was invented.
-- *(After you run the LLM evaluation, add: "Claude on the held-out set: X% (k/n)".)*
+- *(After you run `python -m src.evaluate --provider gemini --split holdout`, add: "Gemini on the held-out set: X% (k/n)". Don't publish an LLM number you haven't measured.)*
 
 ### What I'd build next
 
@@ -56,7 +56,7 @@ Line-item extraction, a larger and more diverse real-world test set, multi-user 
 
 - Built an AI invoice-processing app (Python, Streamlit, LLM structured output, Tesseract OCR) that extracts invoice fields from digital and scanned PDFs/images, validates them with deterministic rules and routes every record through human review before CSV export.
 - Designed LLM safety controls: a strict JSON schema with evidence quotes, checks that the quoted evidence exists in the document, `Decimal` money handling, and enforced status transitions, so missing or uncertain values are never silently accepted.
-- Wrote an evaluation harness (held-out split, per-field and document-level accuracy, review rate, latency, cost) and 101 pytest tests covering OCR fallback, malformed model output and approval persistence, run in GitHub Actions CI.
+- Wrote an evaluation harness (held-out split, per-field and document-level accuracy, review rate, latency, cost) and 104 pytest tests covering OCR fallback, malformed model output and approval persistence, run in GitHub Actions CI.
 - Deployed a public demo on Streamlit Community Cloud with per-visitor sandboxes and per-session LLM cost caps.
 
 ---

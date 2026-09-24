@@ -181,7 +181,7 @@ def to_markdown(s: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--provider", choices=["anthropic", "openai", "rules"], help="default: LLM_PROVIDER")
+    ap.add_argument("--provider", choices=["anthropic", "openai", "gemini", "rules"], help="default: LLM_PROVIDER")
     ap.add_argument("--split", choices=["all", "dev", "holdout"], default="all")
     args = ap.parse_args()
     s = run(args.provider, args.split)

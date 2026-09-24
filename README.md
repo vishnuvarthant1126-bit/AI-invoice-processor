@@ -14,10 +14,10 @@ A Streamlit app that reads an invoice (PDF, PNG or JPEG), extracts seven header 
 **Highlights**
 
 - OCR fallback per page: digital PDFs use embedded text, and scanned pages go through Tesseract with auto-rotation.
-- LLM extraction behind a swappable adapter (Claude, OpenAI, or an offline baseline), with a strict JSON schema, quoted evidence, and a versioned prompt.
+- LLM extraction behind a swappable adapter (Gemini, Claude, OpenAI, or an offline baseline), with a strict JSON schema, quoted evidence, and a versioned prompt.
 - Nothing is invented or auto-approved. Missing values stay `null`, the model's quotes are checked against the document, and the arithmetic, duplicate and date rules block approval.
 - An append-only review history keeps the original AI output next to every human correction.
-- It's measured: an evaluation harness with a held-out split, per-field accuracy and sample sizes, plus 101 tests in CI.
+- It's measured: an evaluation harness with a held-out split, per-field accuracy and sample sizes, plus 104 tests in CI.
 
 ## What it does
 
@@ -72,10 +72,11 @@ cp .env.example .env               # Windows: copy .env.example .env
 | `LLM_PROVIDER` | Needs | Notes |
 |---|---|---|
 | `rules` (default) | nothing | Offline regex baseline, **not an LLM**. Lets you run the whole app, demo, tests and evaluation without a key. |
+| `gemini` | `GEMINI_API_KEY`, `LLM_MODEL` | Google Gemini via its OpenAI-compatible endpoint. There's a free tier (free-tier content may be used by Google to improve its products, so use it for samples only). |
 | `anthropic` | `ANTHROPIC_API_KEY`, `LLM_MODEL` | Structured output via a forced tool call. |
-| `openai` | `OPENAI_API_KEY`, `LLM_MODEL` | Structured Outputs (`json_schema`, strict). |
+| `openai` | `OPENAI_API_KEY`, `LLM_MODEL` | Structured Outputs (`json_schema`, strict). `OPENAI_BASE_URL` points it at any OpenAI-compatible server. |
 
-Set `LLM_MODEL` to a current model ID from your provider's model list. Optionally set `LLM_INPUT_COST_PER_MTOK` / `LLM_OUTPUT_COST_PER_MTOK` (USD per million tokens) so cost is reported; if they're blank, cost shows as "not available" rather than a guess.
+Set `LLM_MODEL` to a current model ID from your provider's model list (e.g. `gemini-3.5-flash-lite` or `claude-haiku-4-5`). Check the settings work with `python scripts/check_llm.py`, which runs two samples and prints the fields. Optionally set `LLM_INPUT_COST_PER_MTOK` / `LLM_OUTPUT_COST_PER_MTOK` (USD per million tokens) so cost is reported; if they're blank, cost shows as "not available" rather than a guess.
 
 **Privacy:** with `anthropic` or `openai`, the invoice's extracted **text** (not the file) is sent to that provider's API. Files, database and exports stay in `data/`, which is git-ignored.
 
@@ -132,17 +133,17 @@ Screenshots from an automated browser run are in [`docs/screenshots/`](docs/scre
 python -m pytest -q
 ```
 
-101 tests cover:
+104 tests cover:
 
 - **Validation:** rounding tolerance, missing/negative/invalid values, duplicates, the discount/shipping case, evidence checks.
 - **Parsing:** European, Indian and ambiguous number formats; ambiguous dates.
 - **Uploads:** corrupt, empty, renamed or oversized files; the page limit; path-traversal filenames; duplicates.
 - **OCR fallback:** digital PDFs skip OCR; scanned PDF pages and images use it; missing Tesseract goes to manual review without calling the LLM. Two tests run real Tesseract on the shipped scans.
 - **Malformed model output:** bad JSON, extra keys, wrong shapes, timeouts, API errors, refusals, missing config. A failed extraction can't be approved.
-- **Provider adapters:** tested with fake Anthropic and OpenAI clients.
+- **Provider adapters:** tested with fake Anthropic and OpenAI clients, including Gemini's endpoint and the JSON-mode fallback.
 - **Review persistence:** correct → approve → a fresh `Store` on the same file still has it, with the AI value preserved; reopen history.
 - **CSV export:** approved only, stable columns, formula escaping.
-- **UI:** every page renders, and the demo sandbox is isolated (Streamlit `AppTest`).
+- **UI:** every page renders, the demo sandbox is isolated, and the demo falls back to the offline extractor when the LLM is unavailable (Streamlit `AppTest`).
 
 Tests don't need network access or an API key.
 
@@ -201,6 +202,7 @@ src/evaluate.py             accuracy evaluation against the answer key
 scripts/make_samples.py     regenerate synthetic samples + answer key
 scripts/demo.py             headless end-to-end demo
 scripts/reset_data.py       delete local database and uploads
+scripts/check_llm.py        check your LLM key/model on 2 samples
 scripts/ui_smoke_test.py    optional Playwright browser run through the UI
 tests/                      pytest suite
 packages.txt                apt packages for Streamlit Community Cloud (Tesseract)
@@ -236,7 +238,7 @@ Statuses are `uploaded → text_ready → extracted → review_required → appr
 
 ## Known limitations
 
-- **No LLM results yet.** The Anthropic and OpenAI adapters are unit-tested against fake SDK clients, but they haven't been called against the live APIs from this build environment (no key). Run one real invoice first after setting a key.
+- **No LLM results yet.** The Gemini, Anthropic and OpenAI adapters are unit-tested against fake SDK clients, but they haven't been called against the live APIs from this build environment (no key). Run `python scripts/check_llm.py` after setting a key, then the held-out evaluation.
 - The `rules` extractor is a brittle baseline for demos and tests. For example, it misses vendors without a company suffix, labels like "HST", and invoice numbers that start with symbols.
 - Only 7 header fields. No line items, due dates, tax IDs, credit notes (negative amounts are blocked) or multi-currency invoices.
 - A single `subtotal + tax = total` model. Discounts, shipping, rounding and deposits produce an "unresolved total" warning instead of being reconciled.
@@ -247,4 +249,4 @@ Statuses are `uploaded → text_ready → extracted → review_required → appr
 
 ## Verified environment
 
-Python 3.11.15, Tesseract 5.3.4, and the package versions pinned in `requirements.txt` (Streamlit 1.64, PyMuPDF 1.28.2, Pydantic 2.13). Everything was verified on Linux with `pytest` (101 passed), `scripts/demo.py`, and an automated Chromium run through the Streamlit UI: upload, rejected broken file, approve, correct a mismatch, reopen, CSV download, evaluation.
+Python 3.11.15, Tesseract 5.3.4, and the package versions pinned in `requirements.txt` (Streamlit 1.64, PyMuPDF 1.28.2, Pydantic 2.13). Everything was verified on Linux with `pytest` (104 passed), `scripts/demo.py`, and an automated Chromium run through the Streamlit UI: upload, rejected broken file, approve, correct a mismatch, reopen, CSV download, evaluation.

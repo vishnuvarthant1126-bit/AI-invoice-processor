@@ -24,7 +24,7 @@ GitHub will ask you to log in. If it asks for a password, use a [personal access
 3. **App URL:** choose a subdomain, e.g. `ai-invoice-processor` → `https://ai-invoice-processor.streamlit.app` (if it's taken, pick another).
 4. **Advanced settings:**
    - Python version: **3.11**
-   - Secrets: paste the contents of [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example). The defaults give you a free demo with no API key.
+   - Secrets: paste the contents of [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example) and put in your Gemini key (see "Live LLM" below). With no key, set `LLM_PROVIDER = "rules"` instead.
 5. **Deploy.** The first build takes a few minutes: it installs Tesseract from `packages.txt` and the Python packages from `requirements.txt`.
 6. Open the app. Pick "Phone-photo style scan" → **Process invoice** → **Review this invoice**, and check the fields appear.
 
@@ -37,24 +37,37 @@ sed -i.bak 's#LIVE_DEMO_URL#https://ai-invoice-processor.streamlit.app#g' README
 git commit -am "Link live demo" && git push
 ```
 
-## Optional: show real Claude extraction in the demo
+## Live LLM in the demo
 
-The free demo uses the offline `rules` extractor. To let visitors see the LLM version:
+### Option A: Google Gemini, free tier (recommended for a portfolio)
 
-1. Create an API key at https://console.anthropic.com and **set a low monthly spend limit** there.
-2. In Streamlit Cloud → app → **Settings → Secrets**, set:
+1. Create a key at https://aistudio.google.com/apikey (sign in with a Google account; the free tier doesn't need billing set up).
+2. **Test it locally first.** Put these in `.env`:
+   ```
+   LLM_PROVIDER=gemini
+   LLM_MODEL=gemini-3.5-flash-lite
+   GEMINI_API_KEY=your-key
+   ```
+   Then run `python scripts/check_llm.py`. You should see two invoices with fields and evidence, and `OK`. If the model ID is rejected, pick a current Flash / Flash-Lite ID from https://ai.google.dev/gemini-api/docs/models.
+3. Measure it: `python -m src.evaluate --provider gemini --split holdout`, then `--split all`. Commit the new `reports/eval_gemini_*.md` files and add the numbers to the README.
+4. In Streamlit Cloud → app → **Settings → Secrets**, use the Gemini block from `secrets.toml.example`, then save. The app restarts, and the sidebar shows "🟢 Live LLM: gemini".
+
+On the free tier, Google may use the content to improve its products, and there are rate limits. That's fine for the synthetic sample invoices, which is all the demo invites. If a call fails or is rate-limited, the demo quietly falls back to the offline extractor for that invoice, and the failed attempt stays visible in the document's history.
+
+### Option B: Anthropic Claude (paid, a fraction of a cent per invoice with Haiku)
+
+Create a key at https://console.anthropic.com, set a **monthly spend limit**, then use:
 
 ```toml
-DEMO_MODE = "true"
 LLM_PROVIDER = "anthropic"
-LLM_MODEL = "<a current Claude model id from Anthropic's models page>"
+LLM_MODEL = "claude-haiku-4-5"
 ANTHROPIC_API_KEY = "sk-ant-..."
-DEMO_MAX_LLM_CALLS = "10"
 ```
 
-Each visitor session gets 10 LLM extractions, then silently falls back to `rules`. The Evaluation page stays on `rules` in demo mode, because one run would otherwise make 12 API calls.
+### Limits that apply to either option
 
-3. Before you publish accuracy numbers for the LLM, run the held-out evaluation locally with the same settings (`python -m src.evaluate --split holdout`) and update the README's results table.
+- Each visitor session gets `DEMO_MAX_LLM_CALLS` (default 10) LLM extractions, then falls back to the offline extractor.
+- The Evaluation page stays on `rules` in demo mode, because one run would make 12 API calls.
 
 ## How the demo stays safe to share
 

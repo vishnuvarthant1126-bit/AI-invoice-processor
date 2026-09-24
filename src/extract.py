@@ -49,12 +49,18 @@ def get_provider(settings: Settings | None = None) -> LLMProvider:
     if name == "openai":
         from .providers.openai_provider import OpenAIProvider
 
-        return OpenAIProvider(settings.llm_model, os.getenv("OPENAI_API_KEY"))
+        return OpenAIProvider(settings.llm_model, os.getenv("OPENAI_API_KEY"),
+                              base_url=os.getenv("OPENAI_BASE_URL") or None)
+    if name == "gemini":
+        from .providers.openai_provider import GEMINI_BASE_URL, OpenAIProvider
+
+        return OpenAIProvider(settings.llm_model, os.getenv("GEMINI_API_KEY"), base_url=GEMINI_BASE_URL,
+                              name="gemini", key_env="GEMINI_API_KEY")
     if name == "rules":
         from .providers.rules_provider import RulesProvider
 
         return RulesProvider()
-    raise ProviderError("config", f"Unknown LLM_PROVIDER '{name}' (use anthropic, openai or rules)")
+    raise ProviderError("config", f"Unknown LLM_PROVIDER '{name}' (use anthropic, openai, gemini or rules)")
 
 
 def _strip_code_fence(text: str) -> str:

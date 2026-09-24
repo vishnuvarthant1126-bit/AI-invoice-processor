@@ -172,3 +172,45 @@ def test_rules_extractor_does_not_invent_bare_dollar_currency(settings):
     out = extract_invoice("=== Page 1 ===\nFoo Services Ltd\nInvoice No: A-1\nTotal $100.00",
                           provider=get_provider(settings), settings=settings)
     assert out.ok and out.raw.currency.value is None and out.raw.total.value == "100.00"
+
+
+# ---------------------------------------------------------------- OpenAI-compatible servers (Gemini)
+def _bad_request():
+    import openai
+
+    err = openai.BadRequestError.__new__(openai.BadRequestError)
+    Exception.__init__(err, "response_format json_schema not supported")
+    return err
+
+
+def _openai_client(calls, fail_first_with=None):
+    def create(**kw):
+        calls.append(kw)
+        if fail_first_with is not None and len(calls) == 1:
+            raise fail_first_with
+        msg = SimpleNamespace(content=json.dumps(good_payload()), refusal=None)
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)], model="m", usage=None)
+
+    return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+
+
+def test_json_schema_rejection_falls_back_to_json_mode_once():
+    calls = []
+    p = OpenAIProvider("gemini-x", client=_openai_client(calls, _bad_request()), name="gemini")
+    resp = p.extract_json("sys", "doc", extraction_json_schema(), 5)
+    assert [c["response_format"]["type"] for c in calls] == ["json_schema", "json_object"]
+    assert '"invoice_number"' in calls[1]["messages"][0]["content"]  # schema moved into instructions
+    assert json.loads(resp.text)["total"]["value"] == "2360.00"
+
+
+def test_gemini_provider_uses_google_openai_endpoint(settings, monkeypatch):
+    from dataclasses import replace
+
+    from src.providers.openai_provider import GEMINI_BASE_URL
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    p = get_provider(replace(settings, llm_provider="gemini", llm_model="gemini-test"))
+    assert p.name == "gemini" and str(p.client.base_url).rstrip("/") == GEMINI_BASE_URL.rstrip("/")
+    monkeypatch.delenv("GEMINI_API_KEY")
+    out = extract_invoice(TEXT, settings=replace(settings, llm_provider="gemini", llm_model="gemini-test"))
+    assert not out.ok and out.error_kind == "config" and "GEMINI_API_KEY" in out.error

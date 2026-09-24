@@ -37,3 +37,20 @@ def test_demo_sample_is_processed_in_a_private_sandbox(demo_env):
     assert any("A person must review" in s.value for s in at.success)
     assert (sandbox / "invoices.db").exists()
     assert not (demo_env / "shared" / "invoices.db").exists()  # nothing written to the shared data dir
+
+
+def test_demo_falls_back_to_offline_extractor_when_llm_unavailable(demo_env, monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_MODEL", "gemini-test")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)  # guarantees the LLM call fails
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    next(b for b in at.button if b.label == "Process invoice").click().run()
+    assert not at.exception
+    assert any("A person must review" in s.value for s in at.success)
+    from src.storage import Store
+
+    store = Store(Path(at.session_state["sandbox"]) / "invoices.db")
+    [doc] = store.list_documents()
+    attempts = store.list_extractions(doc.id)
+    assert [a["provider"] for a in attempts] == ["gemini", "rules"]
+    assert attempts[0]["ok"] == 0 and attempts[1]["ok"] == 1

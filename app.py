@@ -145,7 +145,8 @@ with st.sidebar:
         st.caption("`rules` - offline regex baseline (no AI, no data leaves this computer). "
                    "Set `LLM_PROVIDER` in `.env` to use an LLM.")
     else:
-        st.caption(f"`{settings.llm_provider}` / `{settings.llm_model or 'LLM_MODEL not set'}`")
+        st.caption(f"🟢 **Live LLM:** `{settings.llm_provider}` / `{settings.llm_model or 'LLM_MODEL not set'}` "
+                   "with structured JSON output")
         st.caption("⚠️ Invoice **text** is sent to this provider's API for extraction. "
                    "Files and the database stay local.")
         if settings.demo_mode:
@@ -203,7 +204,15 @@ def show_file(data: bytes, filename: str, key_prefix: str) -> None:
                 res = ingest_bytes(store, settings, data, filename)
                 st.write("Reading text (embedded PDF text, OCR where needed) and extracting fields…")
                 t0 = time.perf_counter()
-                final = process_document(store, settings, res.document.id, provider=provider_for_this_run())
+                provider = provider_for_this_run()
+                final = process_document(store, settings, res.document.id, provider=provider)
+                if (final == DocumentStatus.FAILED and settings.demo_mode and provider is None
+                        and settings.llm_provider != "rules"):
+                    # Keep the public demo usable if the LLM is rate-limited or down. The failed
+                    # attempt stays in the extraction history.
+                    failed_msg = (store.latest_extraction(res.document.id) or {}).get("error") or ""
+                    st.write(f"LLM call failed ({failed_msg[:120]}); using the offline extractor instead…")
+                    final = retry_document(store, settings, res.document.id, provider=RulesProvider())
                 status.update(label=f"Done in {time.perf_counter() - t0:.1f}s: {STATUS_BADGE[final.value]}",
                               state="complete")
             ss.doc_id = res.document.id
