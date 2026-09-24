@@ -1,6 +1,6 @@
 # AI Invoice Processor
 
-[![tests](https://github.com/vishnuvarthant1126-bit/ai-invoice-processor/actions/workflows/tests.yml/badge.svg)](https://github.com/vishnuvarthant1126-bit/ai-invoice-processor/actions/workflows/tests.yml)
+[![tests](https://github.com/vishnuvarthant1126-bit/AI-invoice-processor/actions/workflows/tests.yml/badge.svg)](https://github.com/vishnuvarthant1126-bit/AI-invoice-processor/actions/workflows/tests.yml)
 [![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://vishnu-invoice-ai.streamlit.app)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
