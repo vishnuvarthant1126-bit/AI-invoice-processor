@@ -127,6 +127,10 @@ Open http://localhost:8501. Try the files in `data/samples/` (and `data/samples/
 
 Screenshots from an automated browser run are in [`docs/screenshots/`](docs/screenshots). To repeat that run: `pip install playwright`, start the app on an empty database, then `python scripts/ui_smoke_test.py`.
 
+## Use it as an agent skill
+
+[`skill/invoice-extractor-with-approval/`](skill/invoice-extractor-with-approval) packages the same OCR, parsing and validation rules as a SKILL.md skill for Claude Code, Codex, Cursor and other agents that support skills. The agent reads the invoice and proposes the fields; the scripts run every deterministic check, and nothing is written to the CSV until the user approves. No API key is needed. See its [SKILL.md](skill/invoice-extractor-with-approval/SKILL.md).
+
 ## Tests
 
 ```bash
